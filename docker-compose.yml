@@ -1,0 +1,25 @@
+version: "3.9"
+
+services:
+  server:
+    build: ./server
+    container_name: "full-stack-deploy-server"
+    ports:
+      - "8080:8080"
+    networks:
+      - fullstackdeploy-net
+    restart: unless-stopped
+  client:
+    build: ./client
+    container_name: full-stack-deploy-client
+    ports:
+      - "3000:3000"
+    networks:
+      - fullstackdeploy-net
+    restart: unless-stopped
+    depends_on:
+      - server
+
+networks:
+  fullstackdeploy-net:
+    driver: bridge
